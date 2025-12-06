@@ -95,13 +95,13 @@ setup_direnv_hook:
 
 pytorch_cuda_preset:
   type: str
-  help: "PyTorch + CUDAのプリセットを選択してください"
-  default: "pytorch-2.9.0-cuda-12.6"
+  help: "PyTorch + CUDAのプリセットを選択してください (PyTorch Geometric対応版)"
+  default: "pytorch-2.8.0-cuda-12.6"
   choices:
-    "PyTorch 2.9.0 + CUDA 12.6 (最新・推奨)": "pytorch-2.9.0-cuda-12.6"
-    "PyTorch 2.9.0 + CUDA 13.0": "pytorch-2.9.0-cuda-13.0"
-    "PyTorch 2.8.0 + CUDA 12.6": "pytorch-2.8.0-cuda-12.6"
+    "PyTorch 2.8.0 + CUDA 12.6 (PyG対応・推奨)": "pytorch-2.8.0-cuda-12.6"
     "PyTorch 2.8.0 + CUDA 12.8": "pytorch-2.8.0-cuda-12.8"
+    "PyTorch 2.9.0 + CUDA 12.6 (PyG未サポート)": "pytorch-2.9.0-cuda-12.6"
+    "PyTorch 2.9.0 + CUDA 13.0 (PyG未サポート)": "pytorch-2.9.0-cuda-13.0"
     "PyTorch 2.7.1 + CUDA 12.6": "pytorch-2.7.1-cuda-12.6"
     "PyTorch 2.7.1 + CUDA 11.8": "pytorch-2.7.1-cuda-11.8"
     "PyTorch 2.6.0 + CUDA 12.4": "pytorch-2.6.0-cuda-12.4"

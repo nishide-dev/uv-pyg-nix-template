@@ -126,6 +126,31 @@ url = "https://download.pytorch.org/whl/cu{{ cuda_version | replace('.', '') }}"
 explicit = true
 
 # ============================================================================
+# PyTorch Geometric Index Configuration
+# ============================================================================
+# PyTorch Geometric用のfind-links互換インデックス
+# https://pytorch-geometric.readthedocs.io/en/latest/install/installation.html
+#
+# CUDA {{ cuda_version }} 用のPyTorch Geometricをインストールするための設定
+# format = "flat"により、find-linksスタイルのHTMLページから依存関係を解決
+# explicit = true により、このインデックスを明示的に指定した依存関係のみ
+# このインデックスから解決されます
+[[tool.uv.index]]
+name = "pytorch-geometric"
+url = "https://data.pyg.org/whl/torch-{{ pytorch_version }}+cu{{ cuda_version | replace('.', '') }}.html"
+format = "flat"
+explicit = true
+
+# PyTorch Geometric拡張パッケージを専用indexに紐付け
+# torch-geometricコアパッケージはPyPIから、拡張パッケージはPyG専用インデックスから
+# インストールされます
+[tool.uv.sources]
+torch-scatter = { index = "pytorch-geometric" }
+torch-sparse = { index = "pytorch-geometric" }
+torch-cluster = { index = "pytorch-geometric" }
+torch-spline-conv = { index = "pytorch-geometric" }
+
+# ============================================================================
 # Development tool configurations
 # ============================================================================
 
@@ -181,6 +206,12 @@ dev = [
 {%- if use_torchaudio %}
     "torchaudio",
 {%- endif %}
+    # PyTorch Geometric and related libraries
+    "torch-geometric",
+    "torch-scatter",
+    "torch-sparse",
+    "torch-cluster",
+    "torch-spline-conv",
     # Development tools
 {%- if use_pytest %}
     "pytest>=8.0",

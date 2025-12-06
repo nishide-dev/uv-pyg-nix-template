@@ -1,11 +1,11 @@
-# uv-torch-nix-template
+# uv-pyg-nix-template
 
-**PyTorch/CUDA開発環境テンプレート**
+**PyTorch Geometric/CUDA開発環境テンプレート**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![uv](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/uv/main/assets/badge/v0.json)](https://github.com/astral-sh/uv)
 
-[uv-nix-template](https://github.com/nishide-dev/uv-nix-template)ベースの**PyTorch/CUDA特化型テンプレート**です。Nixによる完全な環境再現性を提供し、**Ubuntu/Debian等のLinux環境で動作**します（NixOSにも対応）。
+[uv-nix-template](https://github.com/nishide-dev/uv-nix-template)ベースの**PyTorch Geometric/CUDA特化型テンプレート**です。Nixによる完全な環境再現性を提供し、**Ubuntu/Debian等のLinux環境で動作**します（NixOSにも対応）。
 
 ## ✨ 特徴
 
@@ -17,6 +17,13 @@
 - **自動インデックス設定**: `pyproject.toml`にPyTorch専用インデックスを自動生成
 - **cuDNN統合**: NVIDIA公式互換性マトリクスに基づいた正確なバージョン管理
 - **torchvision/torchaudio**: オプションで追加可能
+
+### 📊 PyTorch Geometric統合
+
+- **自動セットアップ**: PyTorchのバージョンに合わせてPyTorch Geometricが自動インストール
+- **完全な依存関係**: `torch-geometric`, `torch-scatter`, `torch-sparse`, `torch-cluster`, `torch-spline-conv`を標準装備
+- **find-links対応**: uvの`format = "flat"`機能を使用した正確なインデックス設定
+- **バージョン整合性**: PyTorch/CUDAバージョンに完全対応したPyG環境
 
 ### 🔧 幅広いLinux環境に対応
 
@@ -41,6 +48,8 @@
 
 ## 🎯 対象ユーザー
 
+- グラフニューラルネットワーク（GNN）の研究・開発者
+- PyTorch Geometricを使用する機械学習エンジニア
 - GPUを使ったディープラーニング開発者
 - PyTorchで研究・実験を行うMLエンジニア
 - 再現可能なGPU環境が必要なチーム
@@ -105,8 +114,8 @@
 
 ```bash
 # プロジェクトを生成
-uvx copier copy --trust gh:nishide-dev/uv-torch-nix-template my-torch-project
-cd my-torch-project
+uvx copier copy --trust gh:nishide-dev/uv-pyg-nix-template my-pyg-project
+cd my-pyg-project
 ```
 
 対話的に以下を設定：
@@ -140,7 +149,9 @@ direnv allow
 # CUDA動作確認
 uv run python -c "
 import torch
+import torch_geometric
 print(f'PyTorch: {torch.__version__}')
+print(f'PyTorch Geometric: {torch_geometric.__version__}')
 print(f'CUDA available: {torch.cuda.is_available()}')
 if torch.cuda.is_available():
     print(f'GPU: {torch.cuda.get_device_name(0)}')
@@ -151,6 +162,7 @@ if torch.cuda.is_available():
 
 ```
 PyTorch: 2.9.0+cu126
+PyTorch Geometric: 2.6.1
 CUDA available: True
 GPU: NVIDIA GeForce RTX 4060 Ti
 ```
@@ -183,9 +195,9 @@ my-torch-project/
 ## 💡 開発ワークフロー例
 
 ```bash
-# プロジェクト生成（PyTorch/CUDA環境込み）
-uvx copier copy --trust gh:nishide-dev/uv-torch-nix-template ml-experiment
-cd ml-experiment
+# プロジェクト生成（PyTorch Geometric/CUDA環境込み）
+uvx copier copy --trust gh:nishide-dev/uv-pyg-nix-template gnn-experiment
+cd gnn-experiment
 
 # Nix環境をアクティベート
 direnv allow
@@ -406,9 +418,9 @@ uvx copier update --trust
 
 ## 🎯 ベーステンプレートとの関係
 
-このテンプレートは**[uv-nix-template](https://github.com/nishide-dev/uv-nix-template)をベースにしたPyTorch/CUDA特化版**です。
+このテンプレートは**[uv-nix-template](https://github.com/nishide-dev/uv-nix-template)をベースにしたPyTorch Geometric/CUDA特化版**です。
 
-独立したテンプレートとして使用でき、PyTorch/CUDA環境込みで1コマンドでプロジェクト生成できます：
+独立したテンプレートとして使用でき、PyTorch Geometric/CUDA環境込みで1コマンドでプロジェクト生成できます：
 
 ```
 uv-nix-template
@@ -420,15 +432,17 @@ uv-nix-template
 
      ↓ 派生
 
-uv-torch-nix-template
+uv-pyg-nix-template
 ├── 上記すべて +
 ├── PyTorch/CUDA環境
+├── PyTorch Geometric
 ├── cuDNN
 ├── プリセットシステム
 └── GPU自動検出
 ```
 
-**PyTorch/CUDAが不要な場合**: [uv-nix-template](https://github.com/nishide-dev/uv-nix-template)を直接使用してください。
+**PyTorch Geometricが不要な場合**: [uv-torch-nix-template](https://github.com/nishide-dev/uv-torch-nix-template)を使用してください。
+**PyTorch/CUDAも不要な場合**: [uv-nix-template](https://github.com/nishide-dev/uv-nix-template)を直接使用してください。
 
 ## 🤝 関連プロジェクト
 
